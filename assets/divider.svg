@@ -1,0 +1,26 @@
+<svg width="900" height="24" viewBox="0 0 900 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lineGrad" x1="0" y1="12" x2="900" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.7"/>
+      <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="0" y1="12" x2="120" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E0F2FE" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <line x1="20" y1="12" x2="880" y2="12" stroke="url(#lineGrad)" stroke-width="1.5"/>
+
+  <!-- Center Diamond -->
+  <polygon points="450,7 455,12 450,17 445,12" fill="#38BDF8" fill-opacity="0.85"/>
+
+  <!-- Animated Light Pulse -->
+  <rect x="-120" y="11" width="120" height="2" rx="1" fill="url(#pulseGrad)">
+    <animate attributeName="x" values="-120;900" dur="3.8s" repeatCount="indefinite"/>
+  </rect>
+</svg>
