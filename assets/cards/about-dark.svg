@@ -1,0 +1,37 @@
+<svg width="900" height="232" viewBox="0 0 900 232" fill="none" xmlns="http://www.w3.org/2000/svg">
+  
+    <style>
+      .sq {
+        opacity: 0.10;
+        animation: sqBuild 10.0s infinite ease-in-out;
+      }
+      .sq-solid {
+        opacity: 0;
+        animation: sqSolid 10.0s infinite ease-in-out;
+      }
+      .bar-wipe {
+        animation: barWipe 10.0s infinite ease-in-out;
+      }
+      @keyframes sqBuild {
+        0%, 4% { opacity: 0.10; }
+        10%, 84% { opacity: 1; }
+        93%, 100% { opacity: 0.10; }
+      }
+      @keyframes sqSolid {
+        0%, 4% { opacity: 0; }
+        10%, 84% { opacity: 1; }
+        93%, 100% { opacity: 0; }
+      }
+      @keyframes barWipe {
+        0%, 4% { opacity: 0.08; }
+        12%, 84% { opacity: 1; }
+        93%, 100% { opacity: 0.08; }
+      }
+    </style>
+    
+  <rect x="0.5" y="0.5" width="899" height="231" rx="12" fill="#0d1117" stroke="#21262d"/>
+  <rect x="24" y="22" width="10" height="10" rx="2" fill="#ef4444"/>
+  <text x="42" y="32" fill="#f4f4f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700">about</text>
+  <text x="102" y="32" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">git log --graph</text>
+  <line x1="39" y1="76" x2="39" y2="200" stroke="#881322" stroke-width="2"/><g class="sq-solid" style="animation-delay:0.00s"><circle cx="39" cy="76" r="5" fill="#0d1117" stroke="#ef4444" stroke-width="2.5"/><text x="58" y="80" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">8d2a1f4</text><text x="124" y="80" fill="#f4f4f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5"><tspan fill="#ef4444" font-weight="700">(HEAD -> main) </tspan>building Hurricane — Unity 6 (URP 17.5) 3D mobile action game</text><text x="872" y="80" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Dec 2026</text></g><g class="sq-solid" style="animation-delay:0.22s"><circle cx="39" cy="107" r="5" fill="#0d1117" stroke="#c81e2f" stroke-width="2.5"/><text x="58" y="111" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">4e9c3b1</text><text x="124" y="111" fill="#f4f4f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5"><tspan fill="#ef4444" font-weight="700"></tspan>shipped 5 native SwiftUI iOS apps (rx-tv, fm-music, lexis, ledger, taskflow)</text><text x="872" y="111" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Dec 2026</text></g><g class="sq-solid" style="animation-delay:0.44s"><circle cx="39" cy="138" r="5" fill="#0d1117" stroke="#c81e2f" stroke-width="2.5"/><text x="58" y="142" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">7a1f0e2</text><text x="124" y="142" fill="#f4f4f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5"><tspan fill="#ef4444" font-weight="700"></tspan>launched Book&amp;Go — PHP &amp; 8-table MySQL travel reservation platform</text><text x="872" y="142" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">May 2025</text></g><g class="sq-solid" style="animation-delay:0.66s"><circle cx="39" cy="169" r="5" fill="#0d1117" stroke="#c81e2f" stroke-width="2.5"/><text x="58" y="173" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">3c5b8d9</text><text x="124" y="173" fill="#f4f4f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5"><tspan fill="#ef4444" font-weight="700"></tspan>engineered AuraMusic React/TS PWA &amp; Num Info Android (Java 11)</text><text x="872" y="173" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">2025</text></g><g class="sq-solid" style="animation-delay:0.88s"><circle cx="39" cy="200" r="5" fill="#0d1117" stroke="#c81e2f" stroke-width="2.5"/><text x="58" y="204" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600">1f0a2c7</text><text x="124" y="204" fill="#f4f4f5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5"><tspan fill="#ef4444" font-weight="700"></tspan>init: Cursed Eyes — The eye of the truth (@rushilprj)</text><text x="872" y="204" text-anchor="end" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5">Sep 2024</text></g>
+</svg>
