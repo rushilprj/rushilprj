@@ -287,46 +287,47 @@ def render_hero(mode: str, avatar_path: Path) -> str:
     W, H = 900, 270
     rects = []
 
-    # Pixel-mosaic portrait on left (24x24 grid, 8px cell + 1.5px gap)
-    grid_n = 24
-    cell = 7.5
-    gap = 1.5
+    # Pixel-mosaic portrait on left (28x28 grid of full square GitHub avatar)
+    grid_n = 28
+    cell = 6.3
+    gap = 1.2
     step = cell + gap
-    px0, py0 = 28, 27
+    px0, py0 = 30.5, 29.5
 
-    im = Image.open(avatar_path).convert("L")
+    im = Image.open(avatar_path).convert("RGB")
     w, h = im.size
     side = min(w, h)
     left = (w - side) // 2
-    top = max(0, int((h - side) * 0.18))
+    top = (h - side) // 2
     im = im.crop((left, top, left + side, top + side))
-    im = ImageOps.autocontrast(im, cutoff=2)
-    im = ImageEnhance.Contrast(im).enhance(1.35)
     im = im.resize((grid_n, grid_n), Image.Resampling.LANCZOS)
 
     for row in range(grid_n):
         for col in range(grid_n):
-            lum = im.getpixel((col, row))
-            # Map brightness 0..255 -> level 1..5 (keep dark background 0/1)
-            if lum < 28:
+            r_c, g_c, b_c = im.getpixel((col, row))
+            # Preserve both crimson magic-circle/pentagram AND bright face/hand
+            intensity = max(r_c, int(0.55 * r_c + 0.30 * g_c + 0.15 * b_c))
+            # Highlight pure white/ivory face/hand at level 5, red lines at level 3-4
+            is_bright = (g_c > 130 and b_c > 100)
+            if intensity < 24:
                 lvl = 0
-            elif lum < 75:
+            elif intensity < 65:
                 lvl = 1
-            elif lum < 125:
+            elif intensity < 115:
                 lvl = 2
-            elif lum < 175:
+            elif intensity < 168:
                 lvl = 3
-            elif lum < 220:
-                lvl = 4
-            else:
+            elif is_bright or intensity >= 210:
                 lvl = 5
+            else:
+                lvl = 4
             if lvl == 0:
                 continue
             x = px0 + col * step
             y = py0 + row * step
-            delay = ((row + col) * 0.045) % 2.4
+            delay = ((row + col) * 0.04) % 2.4
             rects.append(
-                f'<rect class="sq" x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="1.6" '
+                f'<rect class="sq" x="{x:.1f}" y="{y:.1f}" width="{cell}" height="{cell}" rx="1.4" '
                 f'fill="{p["levels"][lvl]}" style="animation-delay:{delay:.2f}s"/>'
             )
 
@@ -408,27 +409,50 @@ def render_about(mode: str) -> str:
 def render_stack(mode: str) -> str:
     p = PALETTES[mode]
     W, H = 900, 214
+    icons_path = Path(__file__).resolve().parent / "stack_icons.json"
+    icon_paths = json.loads(icons_path.read_text())
+
+    # (label, dark_color, light_color)
     items = [
-        ("SW", "Swift"), ("C#", "C#"), ("U6", "Unity 6"), ("TS", "TypeScript"),
-        ("RE", "React"), ("JS", "JavaScript"), ("PY", "Python"), ("PH", "PHP"),
-        ("JV", "Java"), ("TW", "Tailwind"), ("ND", "Node.js"), ("SQ", "MySQL"),
-        ("MG", "MongoDB"), ("FB", "Firebase"), ("FG", "Figma"), ("GT", "Git"),
+        ("Swift", "#F05138", "#F05138"),
+        ("C#", "#9B4F96", "#68217A"),
+        ("Unity 6", "#E4E4E7", "#18181B"),
+        ("TypeScript", "#3178C6", "#3178C6"),
+        ("React", "#61DAFB", "#087EA4"),
+        ("JavaScript", "#F7DF1E", "#D97706"),
+        ("Python", "#3776AB", "#3776AB"),
+        ("PHP", "#777BB4", "#4F5B93"),
+        ("Java", "#F89820", "#EA580C"),
+        ("Tailwind", "#38BDF8", "#0284C7"),
+        ("Node.js", "#5FA04E", "#3C873A"),
+        ("MySQL", "#4479A1", "#00618A"),
+        ("MongoDB", "#47A248", "#3F8E3F"),
+        ("Firebase", "#FFCA28", "#EAB308"),
+        ("Figma", "#F24E1E", "#F24E1E"),
+        ("Git", "#F05032", "#F05032"),
     ]
     tiles = []
     cols = 8
     start_x, start_y = 32, 58
     col_w, row_h = 106, 72
-    for idx, (abbr, label) in enumerate(items):
+    for idx, (label, dark_c, light_c) in enumerate(items):
         r = idx // cols
         c = idx % cols
         cx = start_x + c * col_w + 40
         cy = start_y + r * row_h
         delay = idx * 0.08
-        lvl = 4 if idx % 3 == 0 else (3 if idx % 2 == 0 else 2)
+        icon_color = dark_c if mode == "dark" else light_c
+        d_attr = icon_paths.get(label, "")
+        # Scale 24x24 Simple Icons path to 22x22 centered in 44x44 tile
+        scale = 22.0 / 24.0
+        ix = cx - 11.0
+        iy = cy + 11.0
         tiles.append(
             f'<g class="sq-solid" style="animation-delay:{delay:.2f}s">'
-            f'<rect x="{cx - 22}" y="{cy}" width="44" height="44" rx="9" fill="{p["card_bg"]}" stroke="{p["levels"][lvl]}" stroke-width="1.4"/>'
-            f'<text x="{cx}" y="{cy + 27}" text-anchor="middle" fill="{p["levels"][5 if mode=="dark" else 4]}" font-family="{FONT_MONO}" font-size="14" font-weight="700">{abbr}</text>'
+            f'<rect x="{cx - 22}" y="{cy}" width="44" height="44" rx="10" fill="{p["card_bg"]}" stroke="{p["border"]}" stroke-width="1.2"/>'
+            f'<g transform="translate({ix:.2f}, {iy:.2f}) scale({scale:.4f})">'
+            f'<path d="{d_attr}" fill="{icon_color}"/>'
+            f'</g>'
             f'<text x="{cx}" y="{cy + 58}" text-anchor="middle" fill="{p["muted"]}" font-family="{FONT_MONO}" font-size="11">{esc(label)}</text>'
             f'</g>'
         )
